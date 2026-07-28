@@ -96,6 +96,8 @@
 	let showFloatingActionButtons = true;
 	let floatingActionButtons: any = null;
 
+	let showFriendlyGenerationStats = false;
+
 	let imageCompression = false;
 	let imageCompressionSize: any = {
 		width: '',
@@ -480,6 +482,8 @@
 
 		showFloatingActionButtons = currentSettings?.showFloatingActionButtons ?? true;
 		floatingActionButtons = currentSettings?.floatingActionButtons ?? null;
+
+		showFriendlyGenerationStats = currentSettings?.showFriendlyGenerationStats ?? false;
 
 		imageCompression = currentSettings?.imageCompression ?? false;
 		imageCompressionSize = currentSettings?.imageCompressionSize ?? { width: '', height: '' };
@@ -1771,6 +1775,32 @@
 				</p>
 			</div>
 		{/if}
+
+		<div>
+			<div class={settingRowClass}>
+				<label
+					id="show-friendly-generation-stats-label"
+					class={settingLabelClass}
+					for="show-friendly-generation-stats-label-control"
+				>
+					{$i18n.t('settings.personal.interface.showFriendlyGenerationStats.label')}
+				</label>
+
+				<div class={settingControlClass}>
+					<Switch
+						ariaLabelledbyId="show-friendly-info-label"
+						tooltip={true}
+						bind:state={showFriendlyGenerationStats}
+						on:change={() => {
+							saveSettings({ showFriendlyGenerationStats });
+						}}
+					/>
+				</div>
+			</div>
+			<p class={settingDescriptionClass}>
+				{$i18n.t('settings.personal.interface.showFriendlyGenerationStats.description')}
+			</p>
+		</div>
 
 		{#if canUseWebSearch({ user: $user, config: $config })}
 			<div>
