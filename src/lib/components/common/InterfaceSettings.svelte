@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { getAccessToken } from '$lib/stores/session';
 	import {
 		canRegenerateResponses,
 		canUseCalls,
@@ -125,7 +126,6 @@
 	let iframeSandboxAllowSameOrigin = false;
 	let iframeSandboxAllowForms = true;
 	let iframeSandboxAllowDownloads = true;
-	let machinePreviewAllowSameOrigin = false;
 
 	let showManageFloatingActionButtonsModal = false;
 	let showManageImageCompressionModal = false;
@@ -198,7 +198,6 @@
 			'keepFollowUpPrompts',
 			'landingPageMode',
 			'machineFileDisplay',
-			'machinePreviewAllowSameOrigin',
 			'regenerateMenu',
 			'renderMarkdownInAssistantMessages',
 			'renderMarkdownInPreviews',
@@ -267,7 +266,7 @@
 			});
 
 			if (position) {
-				await updateUserInfo(localStorage.token, { location: position });
+				await updateUserInfo(getAccessToken(), { location: position });
 				toast.success($i18n.t('User location successfully retrieved.'));
 			} else {
 				userLocation = false;
@@ -470,10 +469,6 @@
 		iframeSandboxAllowSameOrigin = currentSettings?.iframeSandboxAllowSameOrigin ?? false;
 		iframeSandboxAllowForms = currentSettings?.iframeSandboxAllowForms ?? true;
 		iframeSandboxAllowDownloads = currentSettings?.iframeSandboxAllowDownloads ?? true;
-		machinePreviewAllowSameOrigin =
-			currentSettings?.machinePreviewAllowSameOrigin ??
-			currentSettings?.terminalPreviewAllowSameOrigin ??
-			false;
 
 		stylizedPdfExport = currentSettings?.stylizedPdfExport ?? true;
 
@@ -1674,33 +1669,6 @@
 				</div>
 				<p class={settingDescriptionClass}>
 					{$i18n.t('settings.personal.interface.machineFileDisplay.description')}
-				</p>
-			</div>
-
-			<div>
-				<div class={settingRowClass}>
-					<label
-						id="terminal-preview-allow-same-origin-label"
-						class={settingLabelClass}
-						for="terminal-preview-allow-same-origin-label-control"
-					>
-						{$i18n.t('settings.personal.interface.machinePreviewAllowSameOrigin.label')}
-					</label>
-
-					<div class={settingControlClass}>
-						<Switch
-							ariaLabelledbyId="terminal-preview-allow-same-origin-label"
-							tooltip={true}
-							bind:state={machinePreviewAllowSameOrigin}
-							inherited={isDefaultSetting('machinePreviewAllowSameOrigin')}
-							on:change={() => {
-								saveSettings({ machinePreviewAllowSameOrigin });
-							}}
-						/>
-					</div>
-				</div>
-				<p class={settingDescriptionClass}>
-					{$i18n.t('settings.personal.interface.machinePreviewAllowSameOrigin.description')}
 				</p>
 			</div>
 		{/if}
